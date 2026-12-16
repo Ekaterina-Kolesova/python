@@ -20,14 +20,15 @@ class TestShop(unittest.TestCase):
     def test_add_cart(self):
         self.s.add_to_cart(1, 3)
         self.assertEqual(self.s.cart.items[1], 3)
+#Несуществующий товар
     def test_bad_add(self):
         with self.assertRaises(ValueError):
             self.s.add_to_cart(99, 1)
-
+# Попытка заказать больше, чем есть
     def test_low_stock(self):
         with self.assertRaises(ValueError):
             self.s.add_to_cart(1, 6)
-
+# Оформление заказа
     def test_checkout_ok(self):
         self.s.add_to_cart(1, 2)
         o = self.s.checkout()
