@@ -1,6 +1,6 @@
 
 class Product:
-    # Класс продукты: id, названи, цена, количество в наличие, категория
+    # Класс продукты: id, название, цена, количество в наличии, категория
     # Конструктор
     def __init__(self, product_id, name, price, quantity, category):
         self.product_id = product_id
@@ -14,7 +14,7 @@ class Product:
             "product_id": self.product_id, "name": self.name, "price": self.price,
             "quantity": self.quantity, "category": self.category
         }
-    # Вывод в консоль
+    # Преобразование в строку
     def __str__(self):
         return f"[{self.product_id}] {self.name}  {self.category}  {self.price} руб.  В наличии: {self.quantity} шт."
 
@@ -54,11 +54,11 @@ class Order:
         }
 
 class Cart:
-    #Класс корзины: список товаров - словарь Ключ - Id товара, значение - количество
+    #Класс корзины: список товаров - словарь: Ключ - Id товара, значение - количество
     #Конструктор
     def __init__(self):
         self.items = {}  # {product_id: quantity}
-    #Метод добавления товара в корзину
+    # Метод добавления товара в корзину
     def add(self, product_id, quantity=1):
         self.items[product_id] = self.items.get(product_id, 0) + quantity
     # Метод удаления товара из корзины
