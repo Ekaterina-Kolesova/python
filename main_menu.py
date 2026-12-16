@@ -16,6 +16,7 @@ class ConsoleMenu:
             except KeyError:
                 print("Не найден ID")
 
+
     def handle(self, c):
         s = self.shop
         if c == "1":
