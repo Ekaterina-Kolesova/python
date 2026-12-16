@@ -2,7 +2,6 @@ import unittest
 from classes import Product, Customer, Cart
 from shop import Shop
 
-
 class TestShop(unittest.TestCase):
     # Данные, с которыми работают тесты
     def setUp(self):
